@@ -1,0 +1,9 @@
+﻿stt_nhom,ma_nhom,ten_nhom_nhan_to,so_noron_dau_vao,vi_tri_vector_x,cac_ma_dau_vao,co_so_khoa_hoc
+1,crop,① Cây trồng & Sinh thái thời vụ,14,0..13,"cachua;ot;raucai;raula;dualeo;daudo;hanhla;gungnghe;sa;dinhlang;cagaileo;ngaicuu;hungchanh;diephachau","APS Press, Dược điển VN V, NIMM, TCVN 11892-1:2017"
+2,stage,② Giai đoạn sinh trưởng,4,14..17,"gd_cay_con;gd_than_la;gd_hoa_qua;gd_thu_hoach","Agrios (2005), GACP-WHO (2003), FAO-56"
+3,weather,③ Hình thế khí hậu – thời tiết,5,18..22,"kh_lanh_suong;kh_giao_mua;kh_mua_nong_am;kh_nang_gat_kho;kh_nang_mua_dot_ngot","WMO-No. 134 (2010), FAO-56 (1998), IMHEN VN, Garrett et al. (2006)"
+4,soil,④ Đất – Giá thể & Nước tưới,5,23..27,"dat_ung;dat_chua_ngheo_voi;dat_cat_kho_kiem;tuoi_khong_deu;dat_toi_xop_chuan","Marschner (2012), Dixon (2009), Jones et al. (2013), FAO-56"
+5,nutrition,⑤ Chế độ Dinh dưỡng & Phân bón,5,28..32,"dd_thua_dam_ure;dd_phan_tuoi_kem_huu_co;dd_thieu_canxi_bo_mg;dd_thieu_kali_nuoi_qua;dd_can_doi_huu_co","Marschner (2012), Taylor & Locascio (2004), TCVN 11892-1:2017"
+6,ipm,⑥ Canh tác – Mật độ & Phòng hộ IPM,5,33..37,"ipm_doc_canh_tan_du;ipm_tan_ram_tuoi_mua;ipm_lam_dung_hoa_hoc;ipm_khong_che_chan_bay;ipm_sinh_hoc_luan_canh","VAAS-PPRI (2020), Furlong et al. (2013), Reitz et al. (2020), GACP-WHO"
+7,harvest,⑦ Lịch thu hoạch – Cách ly & Lưu gốc,4,38..41,"th_kien_thiet_som;th_mang_tai_nuoi_qua;th_cua_so_thu_hoach;th_luu_goc_tai_sinh","TCVN 11892-1:2017, Thông tư 19/2019/TT-BYT, Dược điển VN V"
+8,symptom,⑧ Triệu chứng bệnh học & Sâu hại thực địa,34,42..75,"15 triệu chứng Lá + 8 Sâu/Nhện + 8 Thân/Gốc/Rễ + 3 Hoa/Quả","Fry (2008), Hayward (1991), Williamson (2007), Bolton (2006), Potnis (2015), CABI"

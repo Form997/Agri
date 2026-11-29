@@ -1,0 +1,24 @@
+CẤU TRÚC THƯ MỤC DỮ LIỆU NÔNG AI – HỆ THỐNG 8 NHÂN TỐ ĐẦU VÀO (76 NƠ-RON)
+==========================================================================
+
+1. mau-huan-luyen\   --> Nơi chứa các bảng dữ liệu huấn luyện đa nhân tố (.csv)
+   - Bạn có thể mở trực tiếp bằng Excel hoặc Notepad để sửa / thêm dòng mới.
+   - Cấu trúc 4 cột chuẩn của mọi file CSV:
+       ma_cay,cac_trieu_chung,ma_benh,ghi_chu
+     (Trong cột cac_trieu_chung có thể ghép bất kỳ mã nào thuộc 7 nhóm nhân tố:
+      Giai đoạn; Khí hậu; Đất-Nước; Dinh dưỡng; IPM; Lịch thu hoạch; Triệu chứng, ngăn cách bởi dấu ;)
+   - Các bộ chuẩn hiện có:
+       + 01-rau-mau-co-ban.csv          : Ca bệnh thực tế trên 7 nhóm rau màu
+       + 02-cay-duoc-lieu.csv           : Ca bệnh thực tế trên 7 nhóm cây dược liệu
+       + 03-nhat-ky-vuon-nha.csv        : Nhật ký riêng của vườn bạn
+       + 04-khi-tuong-benh-cay-wmo.csv  : Bộ chuẩn đối chứng khí hậu WMO-134 / IMHEN
+       + 05-da-nhan-to-tong-hop.csv     : Bộ chuẩn hội tụ đủ 8 nhóm nhân tố & dự báo sớm
+
+2. mo-hinh-da-luu\   --> Nơi lưu các bộ trọng số mạng MLP (.json, kiến trúc 76->72->44->34)
+   - Mặc định trang web tự động nạp mo-hinh-mac-dinh.json khi khởi động.
+
+3. danh-muc\         --> Bảng danh mục tra cứu chuẩn hóa (mở tốt bằng Excel UTF-8 BOM)
+   - cay-trong.csv          : 14 nhóm rau màu & cây dược liệu
+   - trieu-chung.csv        : 62 mã nhân tố bối cảnh & triệu chứng thực địa
+   - nhan-to-dau-vao.csv    : Sơ đồ ánh xạ 8 nhóm nhân tố -> 76 nơ-ron đầu vào mạng MLP
+   - tai-lieu-khoa-hoc.csv  : 28 bài báo quốc tế Q1, chuyên khảo & quy chuẩn quốc gia

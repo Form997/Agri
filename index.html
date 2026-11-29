@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nông AI – trợ lý nông nghiệp đa nhân tố cục bộ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>🌱 Nông AI</h1>
+      <p class="sub" id="headerSub">Trợ lý chẩn đoán &amp; dự báo sâu bệnh rau màu, cây dược liệu đa nhân tố tại vườn.</p>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="top-btn admin-only" id="btnOpenRoot" hidden title="Mở thư mục du-lieu trong Windows Explorer">📂 Mở thư mục du-lieu</button>
+      <button type="button" class="top-btn admin-only" id="btnChangePin" hidden title="Đổi mã PIN mở khóa">🔑 Đổi PIN</button>
+      <button type="button" class="top-btn admin-lock-btn admin-only" id="btnLockAdmin" hidden title="Ẩn toàn bộ mục kỹ thuật, quay về trang web thường">🔒 Ẩn mục kỹ thuật</button>
+      <span class="badge" id="modelBadge">Đang khởi tạo...</span>
+    </div>
+  </header>
+
+  <nav class="tabs admin-only" id="adminTabs" role="tablist" aria-label="Các bước quản trị" hidden>
+    <button role="tab" id="tab-diag" aria-controls="panel-diag" aria-selected="true">🩺 Trang Chẩn đoán</button>
+    <button role="tab" id="tab-train" aria-controls="panel-train" aria-selected="false" tabindex="-1">① Huấn luyện</button>
+    <button role="tab" id="tab-weights" aria-controls="panel-weights" aria-selected="false" tabindex="-1">② Xem trọng số</button>
+    <button role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">④ 📂 Thư mục dữ liệu</button>
+  </nav>
+
+  <main>
+    <!-- ================= HUẤN LUYỆN (CHỈ ADMIN XEM) ================= -->
+    <section role="tabpanel" id="panel-train" aria-labelledby="tab-train" hidden>
+      <div class="grid2">
+        <form class="card" id="trainForm" novalidate>
+          <h2>Cấu hình tự huấn luyện Đa Nhân Tố (8 nhóm · 76 đầu vào)</h2>
+          <div class="fields">
+            <label>Nguồn dữ liệu học
+              <select name="source" id="srcSelect">
+                <option value="mixed">Tri thức nền 8 nhân tố + Tất cả file CSV trong du-lieu/</option>
+                <option value="disk:*ALL*">📂 Chỉ học các file CSV trong du-lieu/ (100% file máy)</option>
+              </select>
+            </label>
+            <label>Tốc độ chạy
+              <select name="delay">
+                <option value="0">Nhanh tối đa</option>
+                <option value="140">Chậm vừa (nhìn rõ trọng số)</option>
+              </select>
+            </label>
+            <label>Số mẫu sinh ra <input type="number" name="samples" min="300" max="35000" step="100" value="10880"></label>
+            <label>Lớp ẩn (vd: 72,44 hoặc 64,36) <input type="text" name="hidden" value="72,44"></label>
+            <label>Hàm kích hoạt
+              <select name="act"><option value="relu">ReLU</option><option value="tanh">tanh</option></select>
+            </label>
+            <label>Tốc độ học (learning rate) <input type="number" name="lr" min="0.0001" max="0.5" step="any" value="0.0075"></label>
+            <label>Số vòng mỗi lần chạy <input type="number" name="epochs" min="1" max="500" step="1" value="60"></label>
+            <label>Kích thước batch <input type="number" name="batch" min="1" max="512" step="1" value="32"></label>
+            <label>Phạt L2 <input type="number" name="l2" min="0" max="0.1" step="any" value="0.0001"></label>
+            <label>Seed ngẫu nhiên <input type="number" name="seed" step="1" value="7"></label>
+          </div>
+          <p class="hint" id="caseHint"></p>
+          <div class="row">
+            <button type="button" id="btnReset" title="Xóa kiến thức đã học, khởi tạo lại trọng số ngẫu nhiên">🔄 Tạo mạng trắng (chưa học)</button>
+            <button type="button" id="btnStep" title="Học thêm đúng 1 vòng để quan sát trọng số đổi từ từ">⏭ Học 1 vòng (+1)</button>
+            <button type="submit" class="primary" id="btnTrain">▶ Học tiếp (+N vòng)</button>
+            <button type="button" id="btnStop" disabled>■ Dừng</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <h2>Tiến trình hội tụ</h2>
+          <div class="stats" id="trainStats">
+            <div><span>Epoch đã học</span><b id="stEpoch">–</b></div>
+            <div><span>Loss huấn luyện</span><b id="stLoss">–</b></div>
+            <div><span>Loss kiểm tra</span><b id="stVLoss">–</b></div>
+            <div><span>Độ chính xác kiểm tra</span><b id="stAcc">–</b></div>
+            <div><span>Số tham số</span><b id="stParams">–</b></div>
+            <div><span>Thời gian</span><b id="stTime">–</b></div>
+          </div>
+          <progress id="trainProgress" max="1" value="0"></progress>
+          <canvas id="chart" class="chart" aria-label="Biểu đồ loss và độ chính xác"></canvas>
+          <div class="next-box" id="nextStepsBox">
+            <b>✅ Huấn luyện xong làm gì tiếp?</b>
+            <div class="row">
+              <button type="button" data-goto="tab-weights">🔍 ② Soi trọng số 8 nhóm nhân tố</button>
+              <button type="button" data-goto="tab-diag">🩺 ③ Đem AI đi chẩn đoán &amp; dự báo</button>
+              <button type="button" data-goto="tab-data">📂 ④ Quản lý thư mục du-lieu</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Trọng số lớp 1 thay đổi trực tiếp khi học <small>(76 đầu vào đa nhân tố · đỏ = dương, xanh = âm)</small></h2>
+        <div class="scrollx"><canvas id="liveHeat"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h2>Ma trận nhầm lẫn trên tập kiểm tra <small>(hàng = bệnh thật, cột = mô hình đoán)</small></h2>
+        <div class="scrollx"><canvas id="confHeat"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ================= TRỌNG SỐ ================= -->
+    <section role="tabpanel" id="panel-weights" aria-labelledby="tab-weights" hidden>
+      <div class="card">
+        <div class="row spread">
+          <h2>Ma trận trọng số</h2>
+          <div class="row">
+            <label class="inline">Lớp <select id="layerSel"></select></label>
+            <button type="button" class="primary" id="btnSaveDiskModel">💾 Lưu vào du-lieu/mo-hinh-da-luu</button>
+            <label class="inline">Mô hình trên máy <select id="diskModelSel"><option value="">-- Chọn để nạp --</option></select></label>
+            <button type="button" id="btnExport">⬇ Tải JSON</button>
+            <label class="filebtn">⬆ Nạp file <input type="file" id="fileImport" accept=".json,application/json"></label>
+          </div>
+        </div>
+        <p class="hint">Mỗi ô là một trọng số <code>w</code> nối từ đầu vào (cột) tới nơ-ron (hàng). Cột cuối là <b>bias</b>. Rê chuột để xem giá trị, bấm vào một hàng để xem chi tiết nơ-ron.</p>
+        <div class="scrollx"><canvas id="wHeat"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h2>📊 Độ hội tụ trọng số theo 8 Nhóm Nhân Tố Nghiên Cứu <small>(kiểm chứng từng nhân tố đầu vào đã học)</small></h2>
+        <p class="hint">Tổng hợp biên độ trọng số lớp đầu (<code>|W₁|</code>) và ảnh hưởng tổng hợp (<code>W_eff</code>) trên toàn bộ 76 nơ-ron đầu vào chia theo 8 nhóm nhân tố đang nghiên cứu.</p>
+        <div class="scrollx"><table id="factorWeightTable"></table></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>Phân bố trọng số</h2>
+          <canvas id="wHist" class="chart"></canvas>
+          <div class="stats" id="wStats"></div>
+        </div>
+        <div class="card">
+          <h2>Chi tiết nơ-ron <small id="neuronTitle">(bấm vào một hàng)</small></h2>
+          <div id="neuronDetail" class="neuron"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ảnh hưởng tổng hợp: 76 đầu vào đa nhân tố → 34 lớp bệnh <small>(tích các ma trận W)</small></h2>
+        <p class="hint">Cho biết mô hình đã “học” nhân tố khí hậu, đất, dinh dưỡng, IPM, lịch thu hoạch và triệu chứng nào đẩy về / ức chế bệnh nào. Bấm vào hàng để xem chi tiết.</p>
+        <div class="scrollx"><canvas id="effHeat"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ================= CHẨN ĐOÁN & DỰ BÁO ĐA NHÂN TỐ (TRANG CHÍNH MẶC ĐỊNH) ================= -->
+    <section role="tabpanel" id="panel-diag" aria-labelledby="tab-diag">
+      <div class="grid2 diag">
+        <div class="card">
+          <div class="row spread" style="margin-bottom:.5rem">
+            <h2 style="margin:0">1. Chọn cây trồng &amp; Thời vụ</h2>
+            <div class="row" style="margin-top:0">
+              <button type="button" class="btn-sm" id="btnOpenCal">📅 Bảng lịch thời vụ &amp; thu hoạch</button>
+              <button type="button" class="btn-sm" id="btnOpenRefs">📚 Nguồn bài báo &amp; quy chuẩn (28)</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <select id="filterCycle" aria-label="Lọc theo thời gian sinh trưởng"></select>
+            <select id="filterClimate" aria-label="Lọc theo khí hậu thích hợp"></select>
+          </div>
+          <div class="chips" id="cropChips"></div>
+
+          <div class="crop-meta-card" id="cropMetaBox">
+            <div class="meta-grid" id="cropGuideBox"></div>
+            <div class="harvest-calc">
+              <label class="inline">📆 Ngày xuống giống / trồng (tự đồng bộ giai đoạn &amp; cửa sổ thu hoạch):
+                <input type="date" id="plantDateInput">
+              </label>
+              <button type="button" class="btn-sm" id="btnClearDate" hidden>Xóa ngày</button>
+            </div>
+            <div id="timelineStatus"></div>
+          </div>
+
+          <h2>2. Giai đoạn sinh trưởng &amp; Trạng thái lịch thu hoạch</h2>
+          <div class="chips" id="stageChips"></div>
+          <div class="sub-factor-label">🧺 Trạng thái khai thác – thu hoạch &amp; cách ly (PHI):</div>
+          <div class="chips compact-chips" id="harvestChips"></div>
+
+          <h2>3. Hình thế khí hậu – thời tiết hiện tại (chuẩn WMO-134 / IMHEN)</h2>
+          <div class="chips" id="weatherChips"></div>
+          <div class="wmo-note" id="weatherWmoBox" hidden></div>
+
+          <h2>4. Nhân tố Đất – Dinh dưỡng – Canh tác IPM tại vườn</h2>
+          <p class="hint" style="margin:-.4rem 0 .55rem">Chọn các điều kiện thực tế tại vườn (AI có thể <b>dự báo sớm nguy cơ</b> ngay cả khi cây chưa bộc lộ triệu chứng lá):</p>
+          <div id="agroFactorBoxes" class="agro-factor-boxes"></div>
+
+          <h2>5. Triệu chứng &amp; Dấu hiệu thực địa quan sát trên cây</h2>
+          <div id="symptomBoxes"></div>
+          <div class="row"><button type="button" id="btnClear">Xóa chọn nhân tố &amp; triệu chứng</button></div>
+        </div>
+        <div class="card" id="diagResult" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ================= DỮ LIỆU TRÊN MÁY ================= -->
+    <section role="tabpanel" id="panel-data" aria-labelledby="tab-data" hidden>
+      <div class="card">
+        <div class="row spread">
+          <h2>📂 Quản lý thư mục dữ liệu trên máy</h2>
+          <div class="row">
+            <button type="button" id="btnOpenTrainDir">📂 Mở mau-huan-luyen\ (CSV)</button>
+            <button type="button" id="btnOpenModelDir">📂 Mở mo-hinh-da-luu\ (JSON)</button>
+            <button type="button" id="btnOpenCatDir">📂 Mở danh-muc\ (8 Nhân tố &amp; Cây)</button>
+            <button type="button" id="btnRefreshDisk">🔄 Quét lại thư mục</button>
+            <button type="button" class="primary" id="btnNewCsvFile">➕ Tạo file CSV mới</button>
+          </div>
+        </div>
+        <p class="hint">Đường dẫn trên máy: <code id="dataDirPath">du-lieu\</code> — Bạn có thể mở các file <code>.csv</code> trực tiếp bằng <b>Excel</b> hoặc <b>Notepad</b> để sửa, thêm file mới vào thư mục rồi bấm <b>Quét lại thư mục</b>.</p>
+        <div class="grid2" style="margin-top:.7rem;margin-bottom:0">
+          <div>
+            <h3 class="subhead">Các bảng dữ liệu huấn luyện (<code>du-lieu\mau-huan-luyen\*.csv</code>)</h3>
+            <div class="scrollx"><table id="diskFilesTable"></table></div>
+          </div>
+          <div>
+            <h3 class="subhead">Các bộ trọng số đã lưu (<code>du-lieu\mo-hinh-da-luu\*.json</code>)</h3>
+            <div class="scrollx"><table id="diskModelsTable"></table></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row spread">
+          <h2>✍️ Xem &amp; ghi thêm dòng đa nhân tố vào file CSV trên máy</h2>
+          <div class="row">
+            <label class="inline">Đang mở file: <select id="activeFileSel"></select></label>
+            <button type="button" class="primary" id="btnTrainActiveFile">🚀 Chỉ huấn luyện file này</button>
+            <button type="button" id="btnExportCSV">⬇ Tải bản sao CSV</button>
+            <label class="filebtn">⬆ Nhập thêm từ CSV ngoài <input type="file" id="fileImportCSV" accept=".csv,text/csv"></label>
+          </div>
+        </div>
+        <div class="teach-form">
+          <div class="fields">
+            <label>Loại cây <select id="teachCrop"></select></label>
+            <label>Bệnh / vấn đề đúng (nhãn dạy AI) <select id="teachLabel"></select></label>
+            <label>Ghi chú (tùy chọn, vd: vườn sau mưa) <input type="text" id="teachNote" placeholder="Ghi chú ngắn..."></label>
+          </div>
+          <div class="teach-syms" id="teachSyms"></div>
+          <div class="row">
+            <button type="button" class="primary" id="btnAddTeach">💾 Ghi thêm dòng vào file CSV đang mở</button>
+          </div>
+        </div>
+        <h3 class="subhead" style="margin-top:1rem">Nội dung file đang mở <small id="caseCountLabel"></small></h3>
+        <div class="scrollx"><div id="caseList"></div></div>
+      </div>
+
+      <div class="card">
+        <h2>Bảng tri thức nền Đa Nhân Tố</h2>
+        <p class="hint">Sơ đồ 8 nhóm nhân tố đầu vào được lưu tại <code>du-lieu\danh-muc\nhan-to-dau-vao.csv</code>, <code>cay-trong.csv</code> và <code>trieu-chung.csv</code>.</p>
+        <div class="scrollx"><table id="kbTable"></table></div>
+      </div>
+      <div class="card">
+        <h2>Xem trước 12 mẫu mã hóa đầu vào mạng nơ-ron (76 chiều 0 / 1)</h2>
+        <div class="scrollx"><table id="sampleTable"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>🌱 Nông AI – Chẩn đoán &amp; dự báo đa nhân tố rau màu, cây dược liệu</span>
+    <button type="button" class="secret-admin-btn" id="btnUnlockAdmin" title="Dành riêng cho quản trị viên (Phím tắt: Alt + A)">⚙</button>
+  </footer>
+
+  <dialog id="calDialog" class="cal-dialog">
+    <div class="row spread" style="margin-bottom:.6rem">
+      <h2 style="margin:0">📅 Bảng phân loại Thời gian sinh trưởng · Khí hậu · Khoảng thu hoạch</h2>
+      <button type="button" id="btnCloseCal">✕ Đóng</button>
+    </div>
+    <p class="hint">Bấm vào tên cây bất kỳ trong bảng để chọn cây đó và tính lịch thu hoạch cụ thể.</p>
+    <div class="scrollx"><table id="calTable"></table></div>
+  </dialog>
+
+  <dialog id="refDialog" class="cal-dialog">
+    <div class="row spread" style="margin-bottom:.6rem">
+      <h2 style="margin:0">📚 Danh mục Bài báo Khoa học Quốc tế, Chuyên khảo &amp; Quy chuẩn Quốc gia</h2>
+      <button type="button" id="btnCloseRefs">✕ Đóng</button>
+    </div>
+    <p class="hint">Toàn bộ ngưỡng dịch tễ đa nhân tố (nhiệt độ, RH%, LWD, ETo, pH, EC, dinh dưỡng khoáng, sinh thái thiên địch IPM và dược chất GACP) được tổng hợp từ 28 tài liệu chuyên ngành dưới đây (lưu tại <code>du-lieu\danh-muc\tai-lieu-khoa-hoc.csv</code>):</p>
+    <div class="scrollx"><table id="refTable"></table></div>
+  </dialog>
+
+  <dialog id="pinDialog" class="pin-dialog">
+    <form id="pinForm" method="dialog">
+      <h3>🔐 Khu vực dành riêng cho bạn</h3>
+      <p class="hint">Nhập mã PIN để mở các mục Huấn luyện, Trọng số 8 nhân tố và Thư mục dữ liệu.</p>
+      <input type="password" id="pinInput" placeholder="Nhập mã PIN..." autocomplete="off" required>
+      <p class="pin-err" id="pinErr" hidden>Mã PIN chưa đúng, vui lòng thử lại.</p>
+      <div class="row" style="justify-content:flex-end">
+        <button type="button" id="btnCancelPin">Đóng</button>
+        <button type="submit" class="primary">Mở khóa</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <pre id="selftest" hidden></pre>
+
+  <script src="knowledge.js"></script>
+  <script src="mlp.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

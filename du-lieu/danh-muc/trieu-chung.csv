@@ -1,0 +1,63 @@
+﻿﻿ma_trieu_chung,nhom,ten_ngan,mo_ta_day_du
+gd_cay_con,Giai đoạn sinh trưởng,GĐ cây con,🌱 Cây con / Vườn ươm – Mới bén rễ
+gd_than_la,Giai đoạn sinh trưởng,GĐ thân lá,🌿 Phát triển thân lá / Đẻ nhánh – Vươn giàn
+gd_hoa_qua,Giai đoạn sinh trưởng,GĐ hoa / củ non,🌼 Ra hoa – Đậu quả non / Bắt đầu tạo củ
+gd_thu_hoach,Giai đoạn sinh trưởng,GĐ cận thu hoạch,🧺 Quả lớn – Chín / Tích dược chất – Kỳ thu hoạch
+kh_lanh_suong,Hình thế khí hậu,KH lạnh sương mù,🌫 Lạnh ẩm – Mưa phùn & Sương mù (15–22°C · RH ≥ 90% · Ướt lá ≥ 8h)
+kh_giao_mua,Hình thế khí hậu,KH giao mùa nắng–sương,🌤 Giao mùa Ngày nắng ấm – Đêm se lạnh có sương (20–28°C · Biên độ 8–10°C)
+kh_mua_nong_am,Hình thế khí hậu,KH mưa dầm nóng ẩm,🌧 Mưa rào / Mưa dầm Nóng ẩm (26–33°C · RH > 85% · Ướt lá ≥ 6h)
+kh_nang_gat_kho,Hình thế khí hậu,KH nắng gắt khô hạn,☀ Nắng nóng gay gắt – Hanh khô (> 32–36°C · RH < 55% · ETo & VPD cao)
+kh_nang_mua_dot_ngot,Hình thế khí hậu,KH nắng hạn xen mưa dông,⛈ Nắng hạn xen Mưa dông đột ngột (Sốc nhiệt – ẩm & mưa gió dập)
+dat_ung,Đất & Nước tưới,Đất trũng úng / bí oxy,"💧 Đất trũng ngập úng, thoát nước kém thiếu oxy (> 24h)"
+dat_chua_ngheo_voi,Đất & Nước tưới,Đất chua pH < 5.8,"🧪 Đất chua phèn (pH < 5,8), nghèo Canxi/Magie chưa xử lý vôi"
+dat_cat_kho_kiem,Đất & Nước tưới,Đất cát khô / kiềm pH > 7.2,"🏜 Đất cát pha thoát ẩm quá nhanh hoặc đất kiềm vôi (pH > 7,2 khóa Fe/Zn/Bo)"
+tuoi_khong_deu,Đất & Nước tưới,Tưới thất thường / nước mặn,"🚿 Tưới khô–ướt thất thường hoặc nguồn nước lợ mặn EC cao (> 2,5 dS/m)"
+dat_toi_xop_chuan,Đất & Nước tưới,Đất luống cao chuẩn pH 6–6.8,"🌱 Đất lên luống cao tơi xốp (pH 6,0–6,8), tưới giữ ẩm đều 65–75%"
+dd_thua_dam_ure,Dinh dưỡng & Phân bón,Thừa Đạm / Urê lốp lá,"⚡ Bón thừa Đạm vô cơ / Urê (lá xanh đen non mềm, vách mỏng, đối kháng Ca²⁺)"
+dd_phan_tuoi_kem_huu_co,Dinh dưỡng & Phân bón,Phân chưa hoai / bón đặc gốc,🍂 Dùng phân chuồng chưa hoai mục hoặc rải phân hóa học đặc sát cổ rễ
+dd_thieu_canxi_bo_mg,Dinh dưỡng & Phân bón,Thiếu Vôi – Canxi – Bo – Mg,🦴 Không bón lót Vôi/Dolomite hoặc thiếu phun Canxi–Bo giai đoạn hoa quả
+dd_thieu_kali_nuoi_qua,Dinh dưỡng & Phân bón,Thiếu Đạm/Kali kỳ mang tải,🔋 Mưa rửa trôi dinh dưỡng hoặc thiếu Kali (K₂SO₄) lúc nuôi quả/phình củ
+dd_can_doi_huu_co,Dinh dưỡng & Phân bón,Hữu cơ hoai + NPK cân đối,✅ Bón cân đối NPK theo giai đoạn + Hữu cơ hoai mục ủ nấm Trichoderma
+ipm_doc_canh_tan_du,Canh tác & IPM,Độc canh / còn tàn dư bệnh,🔄 Độc canh liên tiếp cây cùng họ hoặc còn tàn dư bệnh / cỏ dại bờ ruộng
+ipm_tan_ram_tuoi_mua,Canh tác & IPM,Trồng dày rậm / tưới mưa tối,"💦 Mật độ dày tán rậm thiếu gió, không tỉa lá chân, tưới phun mưa chiều tối"
+ipm_lam_dung_hoa_hoc,Canh tác & IPM,Phun nhiều hóa học mất thiên địch,"☠ Lạm dụng thuốc trừ sâu hóa học phổ rộng (diệt thiên địch, gây kháng thuốc)"
+ipm_khong_che_chan_bay,Canh tác & IPM,Không vòm lưới / bao trái / bẫy,"🔓 Canh tác hở không vòm lưới, không bao trái non, không treo bẫy dính/Pheromone"
+ipm_sinh_hoc_luan_canh,Canh tác & IPM,IPM chuẩn: Luân canh + Vi sinh,"🛡 Luân canh khác họ, tỉa thoáng, che lưới/bao trái & dùng chế phẩm sinh học"
+th_kien_thiet_som,Lịch thu hoạch & Cách ly,Xa thu hoạch (kiến thiết),"🌱 Xa kỳ thu hoạch – giai đoạn kiến thiết rễ, thân, lá ban đầu"
+th_mang_tai_nuoi_qua,Lịch thu hoạch & Cách ly,Đang mang tải quả / củ non,⚖ Đang dồn nhựa mang tải nuôi quả/củ (cần kiểm soát chặt hạn cách ly PHI)
+th_cua_so_thu_hoach,Lịch thu hoạch & Cách ly,Trong cửa sổ thu hoạch (PHI=0),🧺 Đang cận hoặc trong cửa sổ thu hoạch thương phẩm / đỉnh dược chất (PHI = 0)
+th_luu_goc_tai_sinh,Lịch thu hoạch & Cách ly,Cây lưu gốc / cắt tái sinh,✂ Sau thu lứa đầu – chăm lưu gốc cắt lứa lặp lại hoặc dược liệu dài năm
+dom_vong,Lá,Đốm vòng đồng tâm,Đốm nâu có vòng đồng tâm như bia bắn (thường từ lá già)
+loang_ung,Lá,Vết loang úng nước,"Mảng loang xanh xám úng nước như luộc hóa nâu đen, lan rất nhanh"
+dom_goc_canh,Lá,Đốm vàng đa giác,Đốm vàng góc cạnh bị giới hạn bởi gân lá (hình đa giác)
+dom_giot_dau_seo_qua,Lá,Đốm giọt dầu / sẹo quả,"Đốm nhỏ ướt trong như giọt dầu sau hóa đen rách tâm lá, quả nổi nốt sẹo ghẻ nhám"
+moc_trang_duoi,Lá,Mốc tơ mặt dưới lá,Lớp mốc tơ trắng / xám tím mịn ở mặt dưới vết bệnh khi ẩm
+moc_xam_tro,Lá,Lông mốc xám tro dày,"Vết thối nâu xám trên lá, hoa hoặc quả phủ lớp lông mốc màu xám tro tơi xốp"
+phan_trang,Lá,Phủ bột phấn trắng,"Lớp bột trắng mịn như rắc bột mì phủ trên mặt lá, cuống lá"
+gi_sat,Lá,Ụ bột gỉ sắt cam nâu,Các ụ bột nổi màu cam / nâu đỏ như gỉ sắt trên phiến lá
+dom_nho_vien_vang,Lá,Đốm tròn viền vàng,"Nhiều đốm tròn nhỏ khô, tâm xám trắng hoặc nâu, viền vàng rõ"
+chay_dau_la,Lá,Tía / cháy khô đầu lá,Chóp lá (đầu lá) hoặc rìa mép lá chuyển vàng tía rồi cháy khô
+xoan_la,Lá,Lá non xoăn chùn đọt,"Lá non xoăn tít, cong vểnh/úp, đọt sượng chùn lại, cây còi"
+kham_vang,Lá,Lá khảm xanh – vàng,"Phiến lá loang lổ mảng xanh đậm xen vàng nhạt (khảm), sần sùi"
+vang_la_gia,Lá,Vàng đều lá già,"Lá già dưới gốc vàng nhạt đều lan dần lên, cây mảnh khảnh"
+vang_giua_gan,Lá,Vàng thịt lá gân xanh,Phần thịt giữa các gân chuyển vàng nhưng gân lá vẫn xanh rõ
+vay_bac,Lá,Vệt trắng bạc / ánh đồng,Mặt lá hoặc ống hành có vệt cạo trắng bạc / ánh đồng li ti
+duong_ngoan,Sâu & Nhện hại,Đường đục ngoằn ngoèo,Đường đục ngoằn ngoèo màu trắng bạc nằm giữa hai mặt lá
+la_thung,Sâu & Nhện hại,Lá thủng to phân sâu,"Lá bị ăn khuyết mảng lớn hoặc thủng lỗ to, có viên phân sâu"
+lo_li_ti_bo_nhay,Sâu & Nhện hại,Lỗ thủng li ti (bọ nhảy),"Lá thủng chi chít lỗ tròn nhỏ như rây bột, có bọ đen nhảy mạnh"
+an_bieu_bi_mang,Sâu & Nhện hại,Ăn trơ màng lưới lá,Lá bị cạp hết diệp lục chỉ còn trơ màng mỏng và gân như lưới
+con_trung_duoi,Sâu & Nhện hại,Rệp / bọ phấn mặt dưới,"Rệp mềm, rệp sáp trắng hoặc bọ phấn bám đọt/mặt dưới lá, có mật dính"
+cham_vang_to_nhen,Sâu & Nhện hại,Chấm đồng + tơ nhện mịn,"Lá lấm tấm chấm vàng đồng khô cứng, mặt dưới có tơ mịn & nhện đỏ li ti"
+sau_duc_ong_than,Sâu & Nhện hại,Sâu chui ống lá / lõi thân,Sâu đục lỗ chui vào trong ống lá hành hoặc đục rỗng lõi thân ngọn
+qua_bi_duc_lo,Sâu & Nhện hại,Quả bị đục lỗ / có dòi,"Quả non, nụ hoa có lỗ đục chảy nhựa/phân sâu hoặc dòi bên trong"
+heo_xanh,Thân / Gốc / Rễ,Héo rũ khi lá còn xanh,"Cây đang xanh tươi bỗng héo rũ đột ngột ban ngày, chiều mát tỉnh nhẹ rồi chết"
+lo_co_re_con,Thân / Gốc / Rễ,Teo thắt cổ rễ cây con,"Đoạn gốc sát mặt đất teo tóp, thối nâu đen làm cây con gục đổ"
+goc_nam_trang,Thân / Gốc / Rễ,Gốc tơ trắng & hạch hạt cải,"Gốc sát đất mục thối, có tơ trắng hình rẻ quạt và hạch tròn nâu nhỏ như hạt cải"
+than_bong_trang_hach_den,Thân / Gốc / Rễ,Thân bông trắng & hạch đen to,"Thân/cành phủ bông nấm trắng dày như gòn, trong ruột thân có hạch đen to như phân chuột"
+thoi_nhun,Thân / Gốc / Rễ,Thối nhũn chảy nước hôi,"Gốc, bẹ lá hoặc củ thối nhũn mọng nước, bốc mùi hôi thối nồng"
+vang_heo_cham_mach_nau,Thân / Gốc / Rễ,Vàng héo + mạch thân nâu,"Cây vàng héo chậm từng bên nhánh, chẻ dọc gốc thân thấy sọc mạch dẫn nâu"
+re_u,Thân / Gốc / Rễ,Rễ u sưng cục / chuỗi hạt,Nhổ lên thấy rễ sưng phồng thành khối u sần sùi hoặc chuỗi hạt tròn
+chay_chop_re_den,Thân / Gốc / Rễ,Cháy đen chóp rễ tơ (xót phân),"Cây táp lá đồng loạt sau bón phân/tưới mặn, nhổ lên chóp rễ non bị cháy thâm nâu đen"
+qua_thoi_lom,Hoa & Quả,Quả đốm thối lõm tròn,"Trên quả/bẹ có vết thối lõm tròn, có vòng chấm đen hoặc lớp bào tử hồng"
+day_qua_tham,Hoa & Quả,Đít quả thâm đen khô,"Phần đáy (đít) quả thâm đen, lõm phẳng khô cứng, không hôi"
+rung_hoa_nut_qua,Hoa & Quả,Rụng hoa / nứt vỏ trái,"Hoa và trái non rụng hàng loạt, hoặc trái lớn bị nứt vỏ, méo mó"
