@@ -1,4 +1,4 @@
-﻿ma_tai_lieu,nhom_nguon,tac_gia_co_quan,nam,ten_cong_trinh_bai_bao,tap_chi_xuat_ban
+ma_tai_lieu,nhom_nguon,tac_gia_co_quan,nam,ten_cong_trinh_bai_bao,tap_chi_xuat_ban
 WMO134,"Quy chuẩn Khí tượng Quốc tế","World Meteorological Organization (WMO – C.J. Stigter Ed.)",2010,"Guide to Agricultural Meteorological Practices (GAMP), WMO-No. 134","WMO, Geneva (Tiêu chuẩn khí tượng bảo vệ thực vật, LWD & GDD)"
 FAO56,"Quy chuẩn FAO Quốc tế","Allen, R. G., Pereira, L. S., Raes, D., & Smith, M.",1998,"Crop Evapotranspiration – Guidelines for Computing Crop Water Requirements (FAO Paper No. 56)","FAO, Rome (Chuẩn tính bốc thoát hơi nước ETo & VPD)"
 IMHEN_VN,"Cơ quan Khí tượng Quốc gia","Viện Khoa học Khí tượng Thủy văn & Biến đổi khí hậu (IMHEN)",2022,"Phân vùng Khí hậu Nông nghiệp Việt Nam & Đánh giá tác động cực đoan thời tiết đến trồng trọt","Bộ Tài nguyên và Môi trường Việt Nam"
@@ -27,3 +27,20 @@ APS_TOMATO,"Chuyên khảo Bệnh cây","Jones, J. B., Zitter, T. A., Momol, T. 
 APS_CUCURBIT,"Chuyên khảo Bệnh cây","Keinath, A. P., Wintermantel, W. M., & Zitter, T. A.",2017,"Compendium of Cucurbit Diseases and Pests (2nd ed.)","APS Press (American Phytopathological Society)"
 MARSCHNER2012,"Chuyên khảo Dinh dưỡng","Marschner, P. (Ed.)",2012,"Marschner's Mineral Nutrition of Higher Plants (3rd ed.)","Academic Press / Elsevier"
 CABI_COMP,"Cơ sở dữ liệu Quốc tế","CABI Digital Library",2023,"CABI Compendium: Crop Protection Datasheets (Epilachna, Maruca, Bactrocera, Phyllotreta, Spodoptera)","CAB International, UK"
+HEUVELINK2018,"Nông học & Sinh lý học (Cà chua)","Heuvelink, E. (Ed.)",2018,"Tomatoes (2nd Edition) – Crop Production Science in Horticulture, Vol. 27","CABI, UK (ISBN 978-1780641935)"
+TGC2012,"Sinh học & Hệ gen học (Q1 – Nature)","Tomato Genome Consortium",2012,"The tomato genome sequence provides insights into fleshy fruit evolution","Nature, 485, 635–641"
+STORY2010,"Hóa học & Y tế Dinh dưỡng (Q1)","Story, E. N., Kopec, R. E., Schwartz, S. J., & Harris, G. K.",2010,"An Update on the Health Effects of Tomato Lycopene","Annual Review of Food Science and Technology, 1, 189–210 (DOI: 10.1146/annurev.food.102308.124120)"
+FAO66_STEDUTO2012,"Địa học & Vật lý Đất–Nước (FAO)","Steduto, P., Hsiao, T. C., Fereres, E., & Raes, D. (Eds.)",2012,"Crop Yield Response to Water (FAO Irrigation and Drainage Paper No. 66 – AquaCrop)","FAO, Rome"
+JONES1991_TOMGRO,"Toán học & Mô hình hóa Sinh trưởng","Jones, J. W., Dayan, E., Allen, L. H., Van Keulen, H., & Challa, H.",1991,"A Dynamic Tomato Growth and Yield Model (TOMGRO)","Transactions of the ASAE, 34(2), 663–672 (DOI: 10.13031/2013.31715)"
+PERALTA2008,"Địa lý Thực vật & Lịch sử (Chuyên khảo)","Peralta, I. E., Spooner, D. M., & Knapp, S.",2008,"Taxonomy of Wild Tomatoes and their Relatives (Solanum sect. Lycopersicoides, sect. Juglandifolia, sect. Lycopersicon; Solanaceae)","Systematic Botany Monographs, Vol. 84, 1–186 (ISBN 978-0-912861-84-5)"
+RAZIFARD2020,"Lịch sử Thuần hóa & Văn hóa (Q1)","Razifard, H., Ramos, A., Della Valle, A. L., et al.",2020,"Genomic Evidence for Complex Domestication History of the Cultivated Tomato in Latin America","Molecular Biology and Evolution, 37(4), 1118–1132 (DOI: 10.1093/molbev/msz297)"
+UCIPM_TOMATO,"Giáo dục & Khuyến nông IPM","University of California Statewide IPM Program (UC ANR)",1998,"Integrated Pest Management for Tomatoes (4th Edition, ANR Publication 3274)","University of California Agriculture and Natural Resources"
+FAOSTAT2024,"Địa chính trị & Kinh tế Toàn cầu (FAO)","Food and Agriculture Organization of the United Nations (FAO)",2024,"World Food and Agriculture – Statistical Yearbook 2024","FAO, Rome (ISBN 978-92-5-139255-3; DOI: 10.4060/cd2971en)"
+BOSLAND2012,"Nông học & Sinh lý học (Ớt)","Bosland, P. W., & Votava, E. J.",2012,"Peppers: Vegetable and Spice Capsicums (2nd Edition) – Crop Production Science in Horticulture, Vol. 22","CABI, UK (ISBN 978-1-84593-825-3)"
+KIM2014_PEPPER,"Sinh học & Hệ gen học (Q1 – Nature Genetics)","Kim, S., Park, M., Yeom, S. I., et al.",2014,"Genome sequence of the hot pepper provides insights into the evolution of pungency in Capsicum species","Nature Genetics, 46, 270–278"
+CATERINA1997_TRPV1,"Hóa học, Lý sinh & Y tế (Nature – Nobel 2021)","Caterina, M. J., Schumacher, M. A., Tominaga, M., Rosen, T. A., Levine, J. D., & Julius, D.",1997,"The capsaicin receptor: a heat-activated ion channel in the pain pathway","Nature, 389(6653), 816–824 (DOI: 10.1038/39807)"
+KRAFT2014_CHILI,"Địa học, Toán SDM, Lịch sử & Văn hóa (Q1 – PNAS)","Kraft, K. H., Brown, C. H., Nabhan, G. P., et al.",2014,"Multiple lines of evidence for the origin of domesticated chili pepper, Capsicum annuum, in Mexico","PNAS, 111(17), 6165–6170"
+MEYER2012_EGGPLANT,"Địa lý Thực vật & Lịch sử Cà tím (Q1)","Meyer, R. S., Karol, K. G., Little, D. P., Nee, M. H., & Litt, A.",2012,"Phylogeographic relationships among Asian eggplants and new perspectives on eggplant domestication","Molecular Phylogenetics and Evolution, 63(3), 685–701"
+APS_PEPPER,"Giáo dục & Chuyên khảo Bệnh cây (APS)","Pernezny, K., Roberts, P. D., Murphy, J. F., & Goldberg, N. P. (Eds.)",2003,"Compendium of Pepper Diseases","APS Press (ISBN 978-0890543009)"
+
+
