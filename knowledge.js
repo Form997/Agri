@@ -1163,17 +1163,34 @@ function normalizeSymToken(raw) {
   return LEGACY_SYM_MAP[s] || s;
 }
 
-function parseCasesCsv(txt) {
-  const lines = String(txt || '').replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
-  const out = [];
-  for (const line of lines.slice(1)) {
-    const cols = splitCsvLine(line);
-    if (cols.length < 3) continue;
-    const cropId = cols[0], label = cols[2], note = cols[3] || '', srcFile = cols[4] || '';
-    const symptomIds = cols[1].split(/[;|]/).map(normalizeSymToken).filter(s => s in SYMPTOM_INDEX);
-    if (cropId in CROP_INDEX && label in CLASS_INDEX) out.push({ cropId, symptomIds, label, note, srcFile });
-  }
-  return out;
+function parseCsvRows(txt){
+ const rows=[];let row=[],value='',quoted=false;
+ const s=String(txt||'').replace(/^\uFEFF/,'');
+ for(let i=0;i<s.length;i++){const ch=s[i];if(quoted){if(ch==='"'&&s[i+1]==='"'){value+='"';i++;}else if(ch==='"')quoted=false;else value+=ch;}
+ else if(ch==='"'&&!value)quoted=true;else if(ch===','){row.push(value);value='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&s[i+1]==='\n')i++;row.push(value);if(row.some(x=>x.trim()))rows.push(row);row=[];value='';}else value+=ch;}
+ if(quoted)throw Error('CSV chưa đóng dấu ngoặc kép');if(value||row.length){row.push(value);if(row.some(x=>x.trim()))rows.push(row);}return rows;
+}
+function parseCasesCsv(txt,strict=false){
+ const rows=parseCsvRows(txt);if(!rows.length)return [];
+ const headers=rows.shift().map(x=>x.trim().toLowerCase());
+ if(new Set(headers).size!==headers.length)throw Error('Tên cột CSV bị trùng');
+ const required=['ma_cay','cac_trieu_chung','ma_benh'];if(required.some(k=>!headers.includes(k)))throw Error('Thiếu cột CSV bắt buộc');
+ const out=[];
+ for(const [i,row] of rows.entries()){
+   if(strict&&row.length>headers.length)throw Error('Dòng '+(i+2)+' thừa cột');
+   const get=k=>row[headers.indexOf(k)]??'';
+   const cropId=get('ma_cay').trim(),label=get('ma_benh').trim(),note=get('ghi_chu'),srcFile=get('tep_nguon');
+   const codes=get('cac_trieu_chung').split(/[;|]/).map(normalizeSymToken).filter(Boolean);
+   const invalid=codes.filter(x=>!Object.hasOwn(SYMPTOM_INDEX,x));
+   if(!Object.hasOwn(CROP_INDEX,cropId)||!Object.hasOwn(CLASS_INDEX,label)||(strict&&invalid.length)){if(strict){
+     const issues = [...invalid];
+     if(!Object.hasOwn(CROP_INDEX,cropId))issues.push('cây '+cropId);
+     if(!Object.hasOwn(CLASS_INDEX,label))issues.push('nhãn '+label);
+     throw Error('Dòng '+(i+2)+' có mã ngoài danh mục: '+issues.join('; '));
+   }continue;}
+   const symptomIds=codes.filter(x=>Object.hasOwn(SYMPTOM_INDEX,x));out.push({cropId,symptomIds,label,note,srcFile});
+ }
+ return out;
 }
 
 function serializeCasesCsv(cases) {
