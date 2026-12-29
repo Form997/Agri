@@ -66,6 +66,7 @@ async function openLocalFolder(sub = '') {
 }
 
 async function syncDisk(loadActive = true) {
+  const connected = state.serverOk;
   try {
     const info = await apiJson('/api/info');
     state.serverOk = true;
@@ -81,13 +82,29 @@ async function syncDisk(loadActive = true) {
       state.activeFile = state.diskDatasets.find(f => f.name === DEFAULT_USER_CSV)?.name || state.diskDatasets[0].name;
     }
     if (loadActive && state.activeFile) {
-      const fRes = await apiJson('/api/dataset?name=' + encodeURIComponent(state.activeFile));
-      state.activeRows = parseCasesCsv(fRes.content);
+      const requested = state.activeFile;
+      state.journalError = 'Đang đọc nhật ký. Vui lòng chờ.';
+      const fRes = await apiJson('/api/dataset?name=' + encodeURIComponent(requested));
+      if (requested !== state.activeFile) return;
+      state.journalError = '';
+      try {
+        state.activeRows = parseCasesCsv(fRes.content, true);
+      } catch (error) {
+        state.activeRows = [];
+        state.journalError = error.message;
+        $('dataDirPath').textContent = state.activeFile + ' · Chỉ đọc. ' + error.message;
+        alert(state.activeFile + ' · Không thay đổi tệp gốc. ' + error.message);
+      }
     }
     rebuildSourceDropdowns();
     updateCaseHint();
     if (!$('panel-data').hidden) renderDataTab();
-  } catch {
+  } catch (error) {
+    if (connected || state.serverOk) {
+      state.journalError = 'Đọc dữ liệu thất bại. Hãy tải lại trước khi ghi.';
+      $('dataDirPath').textContent = state.journalError;
+      return;
+    }
     state.serverOk = false;
     $('dataDirPath').textContent = 'du-lieu\\ (hãy chạy Chay-Nong-AI.bat để kết nối ổ cứng)';
     rebuildSourceDropdowns();
@@ -123,37 +140,45 @@ function rebuildSourceDropdowns() {
   }
 }
 
-async function saveActiveCsvToDisk() {
-  state.ds = null;
-  if (state.serverOk && state.activeFile) {
-    await apiJson('/api/dataset?name=' + encodeURIComponent(state.activeFile), {
-      method: 'POST', body: serializeCasesCsv(state.activeRows),
-    });
-    await syncDisk(false);
-  } else {
-    saveJSON(LS.cases, state.activeRows);
-    rebuildSourceDropdowns();
-    updateCaseHint();
-  }
-}
+let savingCases = false;
 
-async function appendCaseToDiskFile(fileName, caseObj) {
-  state.ds = null;
-  if (state.serverOk) {
-    let rows = [];
-    try {
-      const r = await apiJson('/api/dataset?name=' + encodeURIComponent(fileName));
-      rows = parseCasesCsv(r.content);
-    } catch { rows = []; }
-    rows.push(caseObj);
-    await apiJson('/api/dataset?name=' + encodeURIComponent(fileName), {
-      method: 'POST', body: serializeCasesCsv(rows),
-    });
-    await syncDisk(state.activeFile === fileName);
-  } else {
-    state.activeRows.push(caseObj);
-    saveJSON(LS.cases, state.activeRows);
-    updateCaseHint();
+async function saveCases(rows, fileName = state.activeFile, append = false, create = false) {
+  if (savingCases) { alert('Đang ghi dữ liệu. Vui lòng chờ.'); return false; }
+  savingCases = true;
+  try {
+    if (state.journalError && !create) throw Error(state.journalError);
+    const onDisk = state.serverOk;
+    let next = append ? [...state.activeRows, ...rows] : rows;
+    if (onDisk) {
+      const url = '/api/dataset?name=' + encodeURIComponent(fileName);
+      if (create) {
+        const {datasets} = await apiJson('/api/info');
+        if (datasets.some(f => f.name.toLowerCase() === fileName.toLowerCase())) {
+          throw Error('Tên tệp đã tồn tại. Hãy chọn tên khác.');
+        }
+      }
+      if (append) {
+        // Never replace the existing journal when reading it failed.
+        const previous = await apiJson(url);
+        if (!previous.content?.trim()) throw Error('Không đọc được nhật ký gốc.');
+        next = [...parseCasesCsv(previous.content, true), ...rows];
+      }
+      await apiJson(url, { method: 'POST', body: serializeCasesCsv(next) });
+    } else {
+      if (create && state.activeRows.length) throw Error('Hãy xuất CSV trước. Bộ nhớ tạm chỉ hỗ trợ một nhật ký.');
+      localStorage.setItem(LS.cases, JSON.stringify(next));
+    }
+    if (create) { state.activeFile = fileName; state.journalError = ''; }
+    if (!onDisk || state.activeFile === fileName) state.activeRows = next;
+    state.ds = null;
+    if (onDisk) await syncDisk(false);
+    else { rebuildSourceDropdowns(); updateCaseHint(); }
+    return true;
+  } catch (error) {
+    alert('Không lưu được nhật ký. ' + error.message);
+    return false;
+  } finally {
+    savingCases = false;
   }
 }
 
@@ -1462,9 +1487,9 @@ function runDiagnosis() {
     kids.push(h('h3', {}, '💾 [Quản trị] Ghi ca đa nhân tố này vào CSV để dạy thêm cho AI'),
       h('div', { class: 'row' }, labelSel, h('button', {
         type: 'button', onclick: async () => {
-          await appendCaseToDiskFile(DEFAULT_USER_CSV, {
+          if (!await saveCases([{
             cropId, symptomIds, label: labelSel.value, note: 'Lưu đa nhân tố từ Chẩn đoán ' + new Date().toLocaleDateString('vi-VN'),
-          });
+          }], DEFAULT_USER_CSV, true)) return;
           alert(`Đã ghi ca đa nhân tố vào file ${targetFile}!`);
         },
       }, `💾 Lưu vào ${targetFile}`)));
@@ -1498,14 +1523,12 @@ function wireDataTabEvents() {
     const raw = prompt('Nhập tên file CSV mới (ví dụ: 06-vu-dong-xuan-2026.csv):', '06-du-lieu-moi.csv');
     if (!raw) return;
     const clean = raw.trim().endsWith('.csv') ? raw.trim() : raw.trim() + '.csv';
-    state.activeFile = clean;
-    state.activeRows = [];
-    await saveActiveCsvToDisk();
-    await syncDisk(true);
+    if (!await saveCases([], clean, false, true)) return;
     renderDataTab();
   });
 
   $('activeFileSel').addEventListener('change', async e => {
+    state.journalError = 'Đang đọc nhật ký.';
     state.activeFile = e.target.value;
     await syncDisk(true);
     renderDataTab();
@@ -1519,8 +1542,7 @@ function wireDataTabEvents() {
     if (!symptomIds.length && label !== 'khoe') {
       return alert('Hãy tích ít nhất 1 nhân tố hoặc triệu chứng cho ca này (trừ khi chọn nhãn “Cây khỏe”).');
     }
-    state.activeRows.push({ cropId, symptomIds, label, note });
-    await saveActiveCsvToDisk();
+    if (!await saveCases([...state.activeRows, { cropId, symptomIds, label, note }])) return;
     document.querySelectorAll('input[name="teachSym"]').forEach(i => { i.checked = false; });
     $('teachNote').value = '';
     renderDataTab();
@@ -1538,6 +1560,7 @@ function wireDataTabEvents() {
   });
 
   $('btnExportCSV').addEventListener('click', () => {
+    if (state.journalError) return alert(state.journalError);
     const url = URL.createObjectURL(new Blob(['\uFEFF' + serializeCasesCsv(state.activeRows)], { type: 'text/csv;charset=utf-8' }));
     const a = h('a', { href: url, download: state.activeFile || 'du-lieu-nong-ai.csv' });
     document.body.append(a); a.click(); a.remove();
@@ -1548,10 +1571,9 @@ function wireDataTabEvents() {
     const file = e.target.files[0]; e.target.value = '';
     if (!file) return;
     try {
-      const parsed = parseCasesCsv(await file.text());
+      const parsed = parseCasesCsv(await file.text(), true);
       if (!parsed.length) throw new Error('Không tìm thấy dòng hợp lệ (cột: ma_cay,cac_trieu_chung,ma_benh)');
-      state.activeRows.push(...parsed);
-      await saveActiveCsvToDisk();
+      if (!await saveCases([...state.activeRows, ...parsed])) return;
       renderDataTab();
       alert(`Đã nhập thêm ${parsed.length} dòng vào ${state.activeFile}.`);
     } catch (err) { alert('Lỗi nhập CSV: ' + err.message); }
@@ -1584,7 +1606,7 @@ function renderDataTab() {
         h('td', {}, f.rows + ' dòng'),
         h('td', {}, f.updated),
         h('td', {}, h('div', { class: 'row', style: { marginTop: 0 } },
-          h('button', { type: 'button', class: 'btn-sm', onclick: async () => { state.activeFile = f.name; await syncDisk(true); renderDataTab(); } }, 'Xem/Sửa'),
+          h('button', { type: 'button', class: 'btn-sm', onclick: async () => { state.journalError = 'Đang đọc nhật ký.'; state.activeFile = f.name; await syncDisk(true); renderDataTab(); } }, 'Xem/Sửa'),
           h('button', { type: 'button', class: 'btn-sm primary', onclick: async () => {
             $('srcSelect').value = 'disk:' + f.name; updateCaseHint(); selectTab($('tab-train')); await resetModel(); await train();
           } }, '▶ Học file này'),
@@ -1619,7 +1641,7 @@ function renderDataTab() {
         h('td', {}, CLASSES[CLASS_INDEX[c.label]]?.name || c.label),
         h('td', {}, c.note || ''),
         h('td', {}, h('button', { type: 'button', class: 'btn-sm', onclick: async () => {
-          state.activeRows.splice(i, 1); await saveActiveCsvToDisk(); renderDataTab();
+          if (await saveCases(state.activeRows.filter((_, index) => index !== i))) renderDataTab();
         } }, 'Xóa dòng')))))
     : h('p', { class: 'hint' }, 'File này đang trống. Hãy thêm dòng ở khung phía trên hoặc mở trực tiếp bằng Excel!'));
 
